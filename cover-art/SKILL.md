@@ -129,7 +129,7 @@ the ones that get clipped.
 
 Generation guarantees nothing about how the image sits in the slide. After
 wiring each image, screenshot the actual divider with the
-**revealjs-slide-screenshot** skill and look — that is how cropping, a timid
+**revealjs-layout** skill and look — that is how cropping, a timid
 accent, or stray text gets caught. Do not declare a cover done from the PNG
 alone.
 

@@ -117,7 +117,8 @@ decision, the `object-fit` crop note, and the metaphor-legibility lessons.
 
 ## Agent Skills
 
-Each tool folder contains a `SKILL.md` for AI agents:
+Use [revealjs-layout](revealjs-layout/SKILL.md) for overflow checks, screenshots,
+and slide geometry inspection. Individual guides are also available:
 
 - `check-overflow/SKILL.md`
 - `slide-comments/SKILL.md`
@@ -131,8 +132,24 @@ or apply the results.
 
 ### Installing Skills
 
-Install each skill folder into the directory your agent scans for skills. For
-Codex this is usually `~/.codex/skills`; for Claude this is often
+For a single layout skill covering both overflow checks and screenshots, run
+from this repository root:
+
+```sh
+SKILLS_DIR="${CODEX_HOME:-$HOME/.codex}/skills"
+mkdir -p "$SKILLS_DIR"
+ln -s "$PWD/revealjs-layout" "$SKILLS_DIR/revealjs-layout"
+```
+
+The merged skill uses the existing scripts in this checkout. If you already
+installed `revealjs-overflow-checker` and `revealjs-slide-screenshot`, move those
+two discovery entries out of the skills directory when switching to the merged
+skill. Keep the other Reveal.js skills installed separately.
+
+### Installing standalone skills
+
+Copy or symlink individual skill folders for agents that use the standalone
+entries. Set `SKILLS_DIR` to the skills directory for that agent, such as
 `~/.claude/skills`.
 
 Copy folders, using destination names that match the skill names:
